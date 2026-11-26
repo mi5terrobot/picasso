@@ -2,10 +2,11 @@ const inhalt = document.getElementById('inhalt');
 const toc = document.getElementById('toc');
 const eintraege = [...toc.querySelectorAll('li')];
 const suche = document.getElementById('suche');
+const sucheLeeren = document.getElementById('suche-leeren');
 const keineTreffer = document.getElementById('keine-treffer');
 const thema = document.getElementById('thema');
 const seitentitel = document.title;
-const geladen = {};   // schon geladene Themen (Ordnername -> HTML)
+const geladen = {};   // schon geladene Themen (Name -> HTML)
 let aufruf = 0;       // zählt mit, damit nur das zuletzt angeklickte Thema erscheint
 
 
@@ -16,7 +17,7 @@ eintraege.forEach((li, i) => { li.querySelector('a').dataset.nr = i + 1; });
 // 2. Suche: Titel und Tags durchsuchen, ganze Themen ein-/ausblenden
 const klein = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-suche.addEventListener('input', () => {
+function filtere() {
   const woerter = klein(suche.value).split(/\s+/).filter(Boolean);
   let treffer = 0;
   eintraege.forEach(li => {
@@ -26,7 +27,16 @@ suche.addEventListener('input', () => {
     if (passt) treffer++;
   });
   keineTreffer.hidden = treffer > 0;
-});
+}
+
+function leereSuche() {
+  suche.value = '';
+  filtere();
+}
+
+suche.addEventListener('input', filtere);
+suche.addEventListener('keydown', e => { if (e.key === 'Escape') leereSuche(); });
+sucheLeeren.addEventListener('click', () => { leereSuche(); suche.focus(); });
 
 
 // 3. Thema laden und anzeigen
@@ -41,7 +51,7 @@ function formeln(html) {
 async function holeThema(name) {
   if (!geladen[name]) {
     // no-cache: fragt jedes Mal kurz beim Server nach, ob es eine neue Fassung gibt
-    const antwort = await fetch(`themen/${name}/thema.html`, { cache: 'no-cache' });
+    const antwort = await fetch(`themen/${name}.html`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
     geladen[name] = await antwort.text();
   }
@@ -68,11 +78,12 @@ async function zeigeThema(name, link) {
   if (nr !== aufruf) return;   // inzwischen woanders hin geklickt
 
   // Erst in einer <template> vorbereiten, damit Bilder gleich vom richtigen Ort laden
+  // (im Thema steht images/…, von der Startseite aus ist das themen/images/…)
   const vorlage = document.createElement('template');
   vorlage.innerHTML = formeln(html);
   vorlage.content.querySelectorAll('img').forEach(img => {
     const src = img.getAttribute('src');
-    if (src && !/^([a-z]+:|\/)/i.test(src)) img.setAttribute('src', `themen/${name}/${src}`);
+    if (src && !/^([a-z]+:|\/)/i.test(src)) img.setAttribute('src', `themen/${src}`);
     img.loading = 'lazy';
   });
   thema.append(vorlage.content);
@@ -139,6 +150,7 @@ function zeigeAnsicht() {
   } else {
     aufruf++;
     thema.innerHTML = '';
+    leereSuche();   // zurück im Inhaltsverzeichnis: Suche leer, alle Themen sichtbar
     document.title = seitentitel;
   }
   window.scrollTo(0, 0);

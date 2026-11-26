@@ -75,12 +75,17 @@ button { font: inherit; color: inherit; }
     font-size: larger;
 }
 
-/* Suchfeld */
+/* Suchfeld mit eigenem ✕ rechts (erscheint nur, wenn etwas eingetippt ist) */
+.suchfeld {
+    position: relative;
+    margin: 0 0 var(--abstand);
+}
+
 #suche {
     display: block;
     width: 100%;
-    margin: 0 0 var(--abstand);
-    padding: .6rem .8rem;
+    margin: 0;
+    padding: .6rem 2.75rem .6rem .8rem;
     border: 1px solid var(--linie);
     border-radius: var(--radius);
     background: var(--flaeche);
@@ -94,6 +99,31 @@ button { font: inherit; color: inherit; }
     outline-offset: 1px;
     background: #fff;
 }
+
+/* das eingebaute ✕ mancher Browser ausblenden, damit es nicht doppelt ist */
+#suche::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+#suche-leeren {
+    position: absolute;
+    top: 50%;
+    right: .35rem;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text-leise);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#suche-leeren:hover { background: var(--linie-hell); color: var(--text); }
+
+#suche:placeholder-shown + #suche-leeren { display: none; }
 
 #keine-treffer {
     padding: .75rem var(--abstand);
