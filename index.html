@@ -52,12 +52,13 @@
         </section>
 
         <section id="funktion-definieren">
-            <h2>Funktion definieren, Funktionswert bestimmen</h2>
+            <h2>Funktion definieren, <br>x-Wert oder y-Wert bestimmen</h2>
             <div class="aufgabe">
                 Gegeben ist die Funktion <span class="tex">f</span> mit <span class="tex">f(x) = x^3 - 3x</span>.
                 <ol>
                     <li>Berechne den Funktionswert an der Stelle <span class="tex">x=-3</span>.</li>
                     <li>Bestimme die Nullstellen von <span class="tex">f</span>.</li>
+                    <li>Bestimme die Stellen, an der <span class="tex">f</span> den Funktionswert -2 hat.</li>
                 </ol>
             </div>
             <div class="schritt">
@@ -67,12 +68,37 @@
                 <img loading="lazy" src="images/funktion-definieren.webp" alt="">
             </div>
             <div class="schritt">
-                <p>Bestimme den Funktionswert mit der Eingabe <kbd>f(-3)</kbd>.</p>
-                <p>Bestimme die Nullstellen durch <kbd>solve(f(x)=0, x)</kbd>.</p>
-                <img loading="lazy" src="images/funktion-funktionswert.webp" alt="">
-                <p>Lösung:</p>
-                <p>Der Funktionswert an der Stelle <span class="tex">x = -3</span> beträgt <span class="tex lsg">-18</span>.</p>
-                <p>Die Nullstellen sind <span class="tex lsg">x_1 = 0 \vee x_{2,3} = \pm\sqrt{3}</span>.</p>
+                <p>Funktionswert mit der Eingabe <kbd>f(-3)</kbd>.</p>
+                <p>Nullstellen durch <kbd>solve(f(x)=0, x)</kbd>.</p>
+                <p>Stellen mit y-Wert von -2 durch <kbd>solve(f(x)=-2, x)</kbd>.</p>
+                <img loading="lazy" src="images/funktion-stellen-bestimmen.webp" alt="">
+                <ol>
+                    <li>Der Funktionswert an der Stelle <span class="tex">x = -3</span> beträgt <span class="tex lsg">-18</span>.</li>
+                    <li>Die Nullstellen sind <span class="tex lsg">x_1 = 0 \vee x_{2,3} = \pm\sqrt{3}</span>.</li>
+                    <li>Die Stellen mit y-Wert -2 sind <span class="tex lsg">x_1 = -2 \vee x_2 = 1</span>.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="funktion-definieren-kontext">
+            <h2>Funktion definieren mit Anwendungskontext</h2>
+            <div class="aufgabe">
+                Die von Bakterien bedeckte Fläche wird durch die Funktion <span class="tex">A</span> mit 
+                <span class="eq">
+                    <span class="tex">A(t)=-0,005t^3 + 0,2t^2 + 0,9t + 1</span>
+                </span>
+                modelliert (wobei <span class="tex">t</span> in h, <span class="tex">A(t)</span> in cm&sup2;).
+                <ol>
+                    <li>Welche Fläche ist um 5 Uhr (t=5) bedeckt?</li>
+                    <li>Wann ist die Fläche größer als 60 cm&sup2;?</li>
+                </ol>
+            </div>
+            <div class="schritt">
+                <img loading="lazy" src="images/funktion-stellen-anwendungskontext.webp" alt="">
+                <ol>
+                    <li>Um 5 Uhr sind 9,875 cm&sup2; bedeckt.</li>
+                    <li></li>
+                </ol>
             </div>
         </section>
 

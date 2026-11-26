@@ -160,16 +160,22 @@ section h2 {
     font-weight: bold;
 }
 
-.aufgabe ol {
+:is(.aufgabe, .schritt) ol {
     list-style: none;
     counter-reset: item;
     padding: 0;
 }
 
-.aufgabe li::before {
+:is(.aufgabe, .schritt) li::before {
     counter-increment: item;
     content: counter(item, lower-alpha) ") ";
     margin-right: .3rem;
+}
+.schritt ol::before {
+    content: "Lösung:";
+    display: block;
+    color: var(--gruen);
+    font-weight: bold;
 }
 
 /* Platz für das Bild reservieren, bevor es geladen ist (Screenshots sind 4:3).
@@ -186,7 +192,7 @@ section img {
    Tasten und Lösungen
    ================================================================ */
 
-section kbd {
+   section kbd {
     font: 1em "Lato", sans-serif;
     letter-spacing: .05em;
     padding: .1rem .4rem;
@@ -195,6 +201,11 @@ section kbd {
     border-bottom-width: 2px;
     border-radius: .3rem;
     background: var(--flaeche);
+}
+
+section .eq {
+    display: block;
+    text-align: center;
 }
 
 section .cas { font: normal 1.3em "TI Nspire Keys CX"; }
