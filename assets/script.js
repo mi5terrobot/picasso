@@ -82,8 +82,4 @@ document.addEventListener('click', e => {
   zeigeAnsicht();
 });
 
-// 4. Datum der letzten Änderung im Footer (Format: DD/MM/YYYY, hh:mm)
-const d = new Date(document.lastModified);
-const aktualisiert = document.getElementById('aktualisiert');
-aktualisiert.dateTime = d.toISOString();
-aktualisiert.textContent = d.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+// Das Datum im Footer setzt bauen.py beim Bauen.

@@ -166,10 +166,18 @@ section h2 {
     padding: 0;
 }
 
+/* Hängender Einzug: "a)" steht links außen, alle Zeilen des Textes
+   beginnen auf derselben Höhe – auch nach einem Zeilenumbruch. */
+:is(.aufgabe, .schritt) li {
+    position: relative;
+    padding-left: 1.6em;
+}
+
 :is(.aufgabe, .schritt) li::before {
     counter-increment: item;
-    content: counter(item, lower-alpha) ") ";
-    margin-right: .3rem;
+    content: counter(item, lower-alpha) ")";
+    position: absolute;
+    left: 0;
 }
 .schritt ol::before {
     content: "Lösung:";

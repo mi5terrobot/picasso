@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>piCASso</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/Temml-Local.css">
+    <script src="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/temml.min.js"></script>
+    <link rel="stylesheet" href="assets/style.css?v={{version}}">
+</head>
+<body>
+
+    <!--
+    Diese Datei ist nur der Rahmen. Die Themen stehen in themen/*.html
+    und werden von bauen.py an der Stelle {{themen}} eingesetzt.
+    Die fertige Seite landet in _site/index.html.
+    -->
+
+    <main class="wrap">
+
+        <nav id="inhalt">
+            <img src="images/picasso.webp" alt="">
+            <h1>Inhaltsverzeichnis</h1>
+            <ol id="toc"></ol>
+        </nav>
+
+{{themen}}
+
+    </main>
+
+    <footer class="wrap">
+        [Last Updated: <time datetime="{{stand_iso}}">{{stand}}</time>]
+    </footer>
+
+    <script src="assets/script.js?v={{version}}"></script>
+</body>
+</html>

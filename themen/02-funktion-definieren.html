@@ -1,0 +1,29 @@
+<h2>Funktion definieren, <br>x-Wert oder y-Wert bestimmen</h2>
+
+<div class="aufgabe">
+    Gegeben ist die Funktion $f$ mit $f(x) = x^3 - 3x$.
+    <ol>
+        <li>Berechne den Funktionswert an der Stelle $x=-3$.</li>
+        <li>Bestimme die Nullstellen von $f$.</li>
+        <li>Bestimme die Stellen, an der $f$ den Funktionswert -2 hat.</li>
+    </ol>
+</div>
+
+<div class="schritt">
+    <p><strong>Definiere</strong> die Funktion mit dem CAS:</p>
+    <p>Tippe dazu <kbd>f(x):=</kbd> und dann die Gleichung ein.</p>
+    <p>Hinweis: <kbd>:=</kbd> erhält man durch <kbd class="cas">/t</kbd></p>
+    <img src="images/funktion-definieren.webp" alt="">
+</div>
+
+<div class="schritt">
+    <p>Funktionswert mit der Eingabe <kbd>f(-3)</kbd>.</p>
+    <p>Nullstellen durch <kbd>solve(f(x)=0, x)</kbd>.</p>
+    <p>Stellen mit y-Wert von -2 durch <kbd>solve(f(x)=-2, x)</kbd>.</p>
+    <img src="images/funktion-stellen-bestimmen.webp" alt="">
+    <ol>
+        <li>Der Funktionswert an der Stelle $x = -3$ beträgt <span class="lsg">$-18$</span>.</li>
+        <li>Die Nullstellen sind <span class="lsg">$x_1 = 0 \vee x_{2,3} = \pm\sqrt{3}$</span>.</li>
+        <li>Die Stellen mit y-Wert -2 sind <span class="lsg">$x_1 = -2 \vee x_2 = 1$</span>.</li>
+    </ol>
+</div>
