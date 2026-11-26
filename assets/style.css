@@ -208,7 +208,6 @@ section h2 {
 
 .aufgabe::before {
     content: "Beispiel:";
-    display: block;
     color: var(--blau);
     font-weight: bold;
 }
@@ -232,9 +231,13 @@ section h2 {
     position: absolute;
     left: 0;
 }
-.schritt ol::before {
+.schritt .loesung-liste::before {
     content: "Lösung:";
-    display: block;
+    color: var(--gruen);
+    font-weight: bold;
+}
+.schritt .loesung {
+    content: "Lösung: ";
     color: var(--gruen);
     font-weight: bold;
 }
