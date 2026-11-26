@@ -231,13 +231,9 @@ section h2 {
     position: absolute;
     left: 0;
 }
-.schritt .loesung-liste::before {
+.loesung-liste::before,
+.loesung::before {
     content: "Lösung:";
-    color: var(--gruen);
-    font-weight: bold;
-}
-.schritt .loesung {
-    content: "Lösung: ";
     color: var(--gruen);
     font-weight: bold;
 }
