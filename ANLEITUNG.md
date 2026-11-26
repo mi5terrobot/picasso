@@ -3,54 +3,69 @@
 ## Aufbau
 
 ```
-rahmen.html      Gerüst der Seite (Kopf, Inhaltsverzeichnis, Footer) – selten anfassen
-themen/          ein Thema = eine Datei; die Nummer vorne bestimmt die Reihenfolge
-  _vorlage.html  Vorlage zum Kopieren (wird nicht mit gebaut)
-images/          Bilder (JPG/PNG einfach reinlegen, werden zu WebP)
-assets/          style.css, script.js, Schrift
-bauen.py         baut alles zur fertigen Seite in _site/
-_site/           ERGEBNIS – das ist die Seite, die hochgeladen wird
+index.html                 Startseite: Inhaltsverzeichnis mit Tags und Suche
+assets/                    style.css, script.js, Schrift, Titelbild, favicon/
+themen/
+  _vorlage/thema.html      Vorlage zum Kopieren
+  nullstellen-bestimmen/
+    thema.html             Inhalt des Themas (Aufgabe + Schritte)
+    nullstellen-1.webp     Bilder des Themas
+  …
+bilder-umwandeln.py        Hilfe: JPG/PNG -> WebP
+originale/                 entsteht beim Umwandeln – NICHT hochladen
 ```
+
+Die Startseite lädt ein Thema erst, wenn es angeklickt wird.
 
 ## Neues Thema
 
-1. `themen/_vorlage.html` kopieren, z. B. als `themen/04-ableitung-bestimmen.html`
-   - Dateiname: nur a–z, 0–9 und `-`
-   - der Teil nach der Nummer wird die Adresse: `…/#ableitung-bestimmen`
-2. Screenshots als JPG/PNG in `images/` legen und im Thema einbinden:
-   `<img src="images/ableitung-1.jpg" alt="">`
-3. Bauen:  `python3 bauen.py`   (Windows: `py bauen.py`)
-4. `_site/index.html` im Browser öffnen und kontrollieren.
-5. Veröffentlichen (siehe unten).
+1. Ordner `themen/_vorlage` kopieren und umbenennen, z. B. `themen/ableitung-bestimmen`
+   (nur a–z, 0–9 und `-`, keine Umlaute oder Leerzeichen).
+2. `thema.html` darin ausfüllen, Screenshots in denselben Ordner legen und nur mit
+   Dateinamen einbinden: `<img src="ableitung-1.jpg" alt="">`
+3. In `index.html` eine Zeile ins Inhaltsverzeichnis eintragen:
+   ```html
+   <li data-tags="ableitung, steigung"><a href="#ableitung-bestimmen">Ableitung bestimmen</a></li>
+   ```
+   - `#ableitung-bestimmen` = Name des Ordners
+   - `data-tags` = Suchbegriffe, durch Komma getrennt
+   - Linktext = Titel (erscheint auch als Überschrift des Themas)
+4. Falls JPG/PNG dabei sind: `python3 bilder-umwandeln.py` (Windows: `py bilder-umwandeln.py`)
+5. Hochladen: den neuen Themen-Ordner und die `index.html`.
 
-Reihenfolge ändern = Dateien umnummerieren. Die Adresse bleibt dabei gleich,
-solange der Teil nach der Nummer gleich bleibt (wichtig für Links/QR-Codes).
+Reihenfolge ändern = Zeilen in `index.html` verschieben.
+Ein Thema umbenennen = Ordner und `href` gleich ändern (alte Links gehen dann nicht mehr).
 
-## Schreibweisen in den Themen
+## Schreibweisen in thema.html
 
-| Eingabe                         | Ergebnis                                   |
-|---------------------------------|--------------------------------------------|
-| `$f(x) = x^2$`                  | Formel im Text                             |
-| `$$f(x) = x^2$$`                | Formel zentriert in eigener Zeile          |
-| `<span class="lsg">$x=2$</span>`| grüner Lösungs-Kasten                      |
-| `<kbd>solve(</kbd>`             | Eingabe-Taste                              |
-| `<kbd class="cas">b 3 1</kbd>`  | Taste in TI-Nspire-Schrift                 |
-| `60&nbsp;cm²`                   | Zahl und Einheit bleiben in einer Zeile    |
-| `\$`                            | normales Dollarzeichen                     |
-| `0{,}5` (in einer Formel)       | Dezimalkomma ohne Lücke dahinter           |
+| Eingabe                          | Ergebnis                                  |
+|----------------------------------|-------------------------------------------|
+| `$f(x) = x^2$`                   | Formel im Text                            |
+| `$$f(x) = x^2$$`                 | Formel zentriert in eigener Zeile         |
+| `<span class="lsg">$x=2$</span>` | grüner Lösungs-Kasten                     |
+| `<kbd>solve(</kbd>`              | Eingabe-Taste                             |
+| `<kbd class="cas">b 3 1</kbd>`   | Taste in TI-Nspire-Schrift                |
+| `60&nbsp;cm²`                    | Zahl und Einheit bleiben in einer Zeile   |
+| `0{,}5` (in einer Formel)        | Dezimalkomma ohne Lücke dahinter          |
+| `\$`                             | normales Dollarzeichen                    |
 
-Ein `<div class="schritt">` ist eine Wisch-Seite. `<ol>` in Aufgabe/Schritt wird
-automatisch zu a), b), c); ein `<ol>` im Schritt bekommt die Überschrift „Lösung:“.
+Jedes `<div class="schritt">` ist eine Wisch-Seite. `<ol>` wird zu a), b), c);
+im Schritt bekommt es die Überschrift „Lösung:“.
 
-`bauen.py` meldet am Ende unter „Bitte prüfen“, wenn ein Bild fehlt oder ein `$`
-nicht geschlossen ist.
+## Auf dem eigenen Rechner ansehen
 
-## Veröffentlichen
+Doppelklick auf `index.html` zeigt nur das Inhaltsverzeichnis – Themen darf der Browser
+so aus Sicherheitsgründen nicht nachladen. Stattdessen:
 
-- **Eigener Webspace/Schulserver:** den *Inhalt* von `_site/` hochladen
-  (nicht den Ordner `_site` selbst, und nicht `themen/`, `bauen.py` usw.).
-- **GitHub Pages:** einfach Änderungen hochladen (auch direkt auf github.com im
-  Browser möglich). Die Seite wird automatisch gebaut, nach ca. 1 Minute ist sie online.
-  Einmalig: Settings → Pages → Source: „GitHub Actions“.
+- **Terminal:** im Projektordner `python3 -m http.server` starten,
+  dann im Browser `http://localhost:8000` öffnen (Beenden mit Strg+C), oder
+- **VS Code:** Erweiterung „Live Server“ installieren, Rechtsklick auf
+  `index.html` → „Open with Live Server“.
 
-Einmalig für die Bild-Umwandlung: `pip install pillow`
+Auf dem Webserver ist nichts davon nötig.
+
+## Nach Änderungen an style.css oder script.js
+
+In `index.html` bei beiden Zeilen die Nummer erhöhen (`?v=6` → `?v=7`),
+sonst zeigen Handys eventuell noch die alte Fassung.
+Bei Themen ist das nicht nötig, die werden immer frisch geladen.

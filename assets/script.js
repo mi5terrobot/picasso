@@ -1,22 +1,90 @@
-// 1. Formeln rendern (nur wenn Temml geladen wurde)
-if (window.temml) {
-  document.querySelectorAll('.tex').forEach(el => temml.render(el.textContent, el));
-}
-
 const inhalt = document.getElementById('inhalt');
 const toc = document.getElementById('toc');
-const sections = document.querySelectorAll('main section');
+const eintraege = [...toc.querySelectorAll('li')];
+const suche = document.getElementById('suche');
+const keineTreffer = document.getElementById('keine-treffer');
+const thema = document.getElementById('thema');
+const seitentitel = document.title;
+const geladen = {};   // schon geladene Themen (Ordnername -> HTML)
+let aufruf = 0;       // zählt mit, damit nur das zuletzt angeklickte Thema erscheint
 
-// 2. Jede Section aufbauen: Inhaltsverzeichnis, ✕-Link, Schritte und Navigation
-sections.forEach(sec => {
-  const titel = sec.querySelector('h2');
-  toc.insertAdjacentHTML('beforeend',
-    `<li><a href="#${sec.id}">${titel.innerHTML.replace(/<br\s*\/?>/gi, ' ')}</a></li>`);
-  titel.innerHTML = `<span>${titel.innerHTML}</span>` +
-    `<a href="#" class="schliessen" aria-label="Zum Inhaltsverzeichnis">✕</a>`;
 
-  // Schritte in einen Rahmen packen und Navigation darunter setzen
-  const schritte = [...sec.querySelectorAll('.schritt')];
+// 1. Inhaltsverzeichnis: feste Nummern (bleiben beim Suchen gleich)
+eintraege.forEach((li, i) => { li.querySelector('a').dataset.nr = i + 1; });
+
+
+// 2. Suche: Titel und Tags durchsuchen, ganze Themen ein-/ausblenden
+const klein = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+suche.addEventListener('input', () => {
+  const woerter = klein(suche.value).split(/\s+/).filter(Boolean);
+  let treffer = 0;
+  eintraege.forEach(li => {
+    const text = klein(li.textContent + ' ' + (li.dataset.tags || ''));
+    const passt = woerter.every(w => text.includes(w));
+    li.hidden = !passt;
+    if (passt) treffer++;
+  });
+  keineTreffer.hidden = treffer > 0;
+});
+
+
+// 3. Thema laden und anzeigen
+// $$…$$ -> zentrierte Formel, $…$ -> Formel im Text, \$ -> $
+function formeln(html) {
+  return html
+    .replace(/(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g, '<span class="eq"><span class="tex">$1</span></span>')
+    .replace(/(?<!\\)\$([^$\n]+?)(?<!\\)\$/g, '<span class="tex">$1</span>')
+    .replace(/\\\$/g, '$');
+}
+
+async function holeThema(name) {
+  if (!geladen[name]) {
+    // no-cache: fragt jedes Mal kurz beim Server nach, ob es eine neue Fassung gibt
+    const antwort = await fetch(`themen/${name}/thema.html`, { cache: 'no-cache' });
+    if (!antwort.ok) throw new Error(antwort.status);
+    geladen[name] = await antwort.text();
+  }
+  return geladen[name];
+}
+
+async function zeigeThema(name, link) {
+  const nr = ++aufruf;
+  const titel = link.innerHTML;
+  document.title = `${link.textContent} – ${seitentitel}`;
+  thema.innerHTML = `<h2><span>${titel}</span>` +
+    `<a href="#" class="schliessen" aria-label="Zum Inhaltsverzeichnis">✕</a></h2>`;
+
+  let html;
+  try {
+    html = await holeThema(name);
+  } catch (fehler) {
+    if (nr !== aufruf) return;
+    thema.insertAdjacentHTML('beforeend', `<p class="fehler">Das Thema konnte nicht geladen werden.` +
+      (location.protocol === 'file:' ? ' Zum Testen auf dem eigenen Rechner bitte über einen ' +
+        'lokalen Server öffnen (siehe ANLEITUNG.md).' : ' Bitte später noch einmal versuchen.') + '</p>');
+    return;
+  }
+  if (nr !== aufruf) return;   // inzwischen woanders hin geklickt
+
+  // Erst in einer <template> vorbereiten, damit Bilder gleich vom richtigen Ort laden
+  const vorlage = document.createElement('template');
+  vorlage.innerHTML = formeln(html);
+  vorlage.content.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src');
+    if (src && !/^([a-z]+:|\/)/i.test(src)) img.setAttribute('src', `themen/${name}/${src}`);
+    img.loading = 'lazy';
+  });
+  thema.append(vorlage.content);
+  if (window.temml) thema.querySelectorAll('.tex').forEach(el => temml.render(el.textContent, el));
+
+  baueSchritte();
+}
+
+
+// 4. Schritte in einen wischbaren Rahmen packen und Navigation darunter setzen
+function baueSchritte() {
+  const schritte = [...thema.querySelectorAll('.schritt')];
   if (!schritte.length) return;
   const rahmen = document.createElement('div');
   rahmen.className = 'schritte';
@@ -31,12 +99,11 @@ sections.forEach(sec => {
       <button type="button" class="pfeil weiter" aria-label="Weiter">›</button>
     </div>`);
 
-  const zurueck = sec.querySelector('.navigation .zurueck');
-  const weiter = sec.querySelector('.navigation .weiter');
-  const punkte = [...sec.querySelectorAll('.navigation .punkt')];
+  const zurueck = thema.querySelector('.navigation .zurueck');
+  const weiter = thema.querySelector('.navigation .weiter');
+  const punkte = [...thema.querySelectorAll('.navigation .punkt')];
   let aktuell = 0;
 
-  // Punkte und Buttons an den aktuellen Schritt anpassen
   function markiere() {
     aktuell = Math.round(rahmen.scrollLeft / rahmen.clientWidth) || 0;
     punkte.forEach((p, j) => {
@@ -47,39 +114,51 @@ sections.forEach(sec => {
     weiter.disabled = aktuell === schritte.length - 1;
   }
 
-  // Zu Schritt i scrollen (beim Wischen passiert das von selbst)
-  sec.zeige = (i, behavior = 'smooth') => {
-    rahmen.scrollTo({ left: i * rahmen.clientWidth, behavior });
+  const zeige = i => {
+    rahmen.scrollTo({ left: i * rahmen.clientWidth, behavior: 'smooth' });
     markiere();
   };
 
   rahmen.addEventListener('scroll', markiere);
-  zurueck.onclick = () => sec.zeige(aktuell - 1);
-  weiter.onclick = () => sec.zeige(aktuell + 1);
-  punkte.forEach((p, i) => { p.onclick = () => sec.zeige(i); });
-});
+  zurueck.onclick = () => zeige(aktuell - 1);
+  weiter.onclick = () => zeige(aktuell + 1);
+  punkte.forEach((p, i) => { p.onclick = () => zeige(i); });
+  markiere();
+}
 
-// 3. Ansicht je nach Hash umschalten (Section startet immer bei Schritt 1)
+
+// 5. Ansicht je nach Adresse umschalten: …/#thema-name oder Inhaltsverzeichnis
 function zeigeAnsicht() {
-  const ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const istSection = [...sections].includes(ziel);
+  const name = decodeURIComponent(location.hash.slice(1));
+  const link = name && toc.querySelector(`a[href="#${CSS.escape(name)}"]`);
 
-  inhalt.hidden = istSection;
-  sections.forEach(sec => { sec.hidden = sec !== ziel; });
-  if (istSection) ziel.zeige(0, 'instant');
+  inhalt.hidden = !!link;
+  thema.hidden = !link;
+  if (link) {
+    zeigeThema(name, link);
+  } else {
+    aufruf++;
+    thema.innerHTML = '';
+    document.title = seitentitel;
+  }
   window.scrollTo(0, 0);
 }
 
 window.addEventListener('hashchange', zeigeAnsicht);
-window.addEventListener('popstate', zeigeAnsicht);
 zeigeAnsicht();
 
 // ✕-Link: zurück zum Inhaltsverzeichnis ohne "#" in der Adresse
 document.addEventListener('click', e => {
   if (!e.target.closest('.schliessen')) return;
   e.preventDefault();
-  history.pushState(null, '', location.pathname);
+  history.pushState(null, '', location.pathname + location.search);
   zeigeAnsicht();
 });
+window.addEventListener('popstate', zeigeAnsicht);
 
-// Das Datum im Footer setzt bauen.py beim Bauen.
+
+// 6. Datum der letzten Änderung im Footer (Format: DD/MM/YYYY, hh:mm)
+const d = new Date(document.lastModified);
+const aktualisiert = document.getElementById('aktualisiert');
+aktualisiert.dateTime = d.toISOString();
+aktualisiert.textContent = d.toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });

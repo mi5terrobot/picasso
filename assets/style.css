@@ -75,11 +75,35 @@ button { font: inherit; color: inherit; }
     font-size: larger;
 }
 
+/* Suchfeld */
+#suche {
+    display: block;
+    width: 100%;
+    margin: 0 0 var(--abstand);
+    padding: .6rem .8rem;
+    border: 1px solid var(--linie);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+    font: inherit;
+    font-size: 16px;   /* mindestens 16px, sonst zoomt das iPhone beim Antippen hinein */
+    color: inherit;
+}
+
+#suche:focus {
+    outline: 2px solid var(--blau);
+    outline-offset: 1px;
+    background: #fff;
+}
+
+#keine-treffer {
+    padding: .75rem var(--abstand);
+    color: var(--text-leise);
+}
+
 #toc {
     list-style: none;
     margin: 0;
     padding: 0;
-    counter-reset: thema;
 }
 
 #toc a {
@@ -92,10 +116,9 @@ button { font: inherit; color: inherit; }
     text-decoration: none;
 }
 
-/* Laufende Nummer vorne, Pfeil hinten */
+/* Nummer vorne (setzt script.js, bleibt beim Suchen gleich), Pfeil hinten */
 #toc a::before {
-    counter-increment: thema;
-    content: counter(thema);
+    content: attr(data-nr);
     min-width: 1.2em;
     color: var(--text-leise);
     font-variant-numeric: tabular-nums;
@@ -210,6 +233,8 @@ section img {
     border-radius: .3rem;
     background: var(--flaeche);
 }
+
+section .fehler { color: #b3261e; }
 
 section .eq {
     display: block;

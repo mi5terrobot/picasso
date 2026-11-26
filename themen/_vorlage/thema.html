@@ -1,0 +1,44 @@
+<!--
+    VORLAGE für ein neues Thema
+
+    1. Den Ordner _vorlage kopieren und umbenennen, z. B. in ableitung-bestimmen
+       (nur a–z, 0–9 und -, keine Umlaute oder Leerzeichen).
+    2. Bilder in diesen Ordner legen und unten nur mit Dateinamen einbinden.
+    3. In index.html eine Zeile ins Inhaltsverzeichnis eintragen:
+       <li data-tags="ableitung, steigung"><a href="#ableitung-bestimmen">Ableitung bestimmen</a></li>
+    4. Diesen Kommentar löschen.
+
+    Die Überschrift steht NICHT hier, sie kommt aus dem Inhaltsverzeichnis.
+
+    Abkürzungen:
+       $f(x) = x^2$     Formel im Text
+       $$f(x) = x^2$$   Formel zentriert in eigener Zeile
+       \$               ein normales Dollarzeichen
+       <span class="lsg">…</span>   grüner Lösungs-Kasten (Text oder Formel)
+       60&nbsp;cm²      Zahl und Einheit bleiben zusammen
+       0{,}5            Dezimalkomma in einer Formel (ohne Lücke)
+
+    Jedes <div class="schritt"> ist eine Wisch-Seite.
+    <ol> wird zu a), b), c); im Schritt bekommt es die Überschrift „Lösung:“.
+-->
+
+<div class="aufgabe">
+    Aufgabentext mit $f(x) = x^2$.
+    <ol>
+        <li>Teilaufgabe a</li>
+        <li>Teilaufgabe b</li>
+    </ol>
+</div>
+
+<div class="schritt">
+    <p>Tippe <kbd>solve(</kbd> oder <kbd class="cas">b 3 1</kbd></p>
+    <img src="bild-1.webp" alt="">
+</div>
+
+<div class="schritt">
+    <img src="bild-2.webp" alt="">
+    <ol>
+        <li>Lösung a: <span class="lsg">$x = 2$</span></li>
+        <li>Lösung b: …</li>
+    </ol>
+</div>
