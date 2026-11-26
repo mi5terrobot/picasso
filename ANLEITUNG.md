@@ -4,7 +4,8 @@
 
 ```
 index.html                        Startseite: Inhaltsverzeichnis + Suche
-assets/                           style.css, script.js, Schrift, Titelbild, favicon/
+assets/                           style.css, script.js, Schrift, Titelbild, favicon/,
+                                  aktualisieren.py (Inhaltsverzeichnis + Bilder)
 themen/
   _vorlage.html                   Vorlage zum Kopieren (erscheint nicht auf der Seite)
   01-nullstellen-bestimmen.html   ein Thema = eine Datei
@@ -13,7 +14,6 @@ themen/
   images/                         alle Bilder der Themen
     nullstellen-bestimmen-1.webp
     …
-aktualisieren.py                  erzeugt das Inhaltsverzeichnis, wandelt Bilder um
 originale/                        entsteht beim Umwandeln – NICHT hochladen
 ```
 
@@ -37,13 +37,13 @@ wird sie automatisch geleert.
 3. Screenshots in `themen/images/` legen. **Jedes Bild beginnt mit dem Namen des
    Themas** (ohne Nummer): `ableitung-bestimmen-1.jpg`, `ableitung-bestimmen-2.jpg`, …
    Einbinden: `<img src="images/ableitung-bestimmen-1.jpg" alt="">`
-4. **`python3 aktualisieren.py`** starten (Windows: `py aktualisieren.py`).
+4. **`python3 assets/aktualisieren.py`** starten (Windows: `py assets\aktualisieren.py`).
    Das trägt das Thema ins Inhaltsverzeichnis ein, wandelt JPG/PNG in WebP um
    und meldet unter „Bitte prüfen“ fehlende Bilder oder Titel.
 5. Hochladen: `index.html`, die neue Themen-Datei und die neuen Bilder.
 
 **Immer wenn sich Titel, Tags, Dateinamen oder Reihenfolge ändern:**
-`python3 aktualisieren.py` starten und die `index.html` neu hochladen.
+`python3 assets/aktualisieren.py` starten und die `index.html` neu hochladen.
 Reine Textänderungen in einem Thema brauchen das nicht.
 
 - Reihenfolge ändern = Dateien umnummerieren. Die Adressen bleiben gleich,

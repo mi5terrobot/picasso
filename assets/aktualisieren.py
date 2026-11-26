@@ -2,7 +2,7 @@
 """
 piCASso aktualisieren – nach jeder Änderung an den Themen einmal starten:
 
-    python3 aktualisieren.py        (Windows: py aktualisieren.py)
+    python3 assets/aktualisieren.py        (Windows: py assets\aktualisieren.py)
 
 Das Skript ...
   1. liest alle Dateien themen/*.html (außer _vorlage.html) in der Reihenfolge
@@ -24,7 +24,7 @@ import re
 import shutil
 from pathlib import Path
 
-ORDNER = Path(__file__).resolve().parent
+ORDNER = Path(__file__).resolve().parent.parent   # Projektordner (eine Ebene über assets/)
 INDEX = ORDNER / "index.html"
 THEMEN = ORDNER / "themen"
 BILDER = THEMEN / "images"
