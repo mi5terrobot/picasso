@@ -3,45 +3,54 @@
 ## Aufbau
 
 ```
-index.html                 Startseite: Inhaltsverzeichnis mit Tags und Suche
-assets/                    style.css, script.js, Schrift, Titelbild, favicon/
+index.html                        Startseite: Inhaltsverzeichnis + Suche
+assets/                           style.css, script.js, Schrift, Titelbild, favicon/
 themen/
-  _vorlage.html            Vorlage zum Kopieren
-  nullstellen-bestimmen.html   ein Thema = eine Datei (Aufgabe + Schritte)
+  _vorlage.html                   Vorlage zum Kopieren (erscheint nicht auf der Seite)
+  01-nullstellen-bestimmen.html   ein Thema = eine Datei
+  02-funktion-definieren.html
   …
-  images/                  alle Bilder der Themen
+  images/                         alle Bilder der Themen
     nullstellen-bestimmen-1.webp
-    nullstellen-bestimmen-2.webp
     …
-bilder-umwandeln.py        Hilfe: JPG/PNG -> WebP
-originale/                 entsteht beim Umwandeln – NICHT hochladen
+aktualisieren.py                  erzeugt das Inhaltsverzeichnis, wandelt Bilder um
+originale/                        entsteht beim Umwandeln – NICHT hochladen
 ```
 
-Die Startseite lädt ein Thema erst, wenn es angeklickt wird.
-Die Suche durchsucht Titel und Tags; ✕ oder Esc leert sie, beim Verlassen
-eines Themas wird sie automatisch geleert.
+Die Startseite lädt ein Thema erst, wenn es angeklickt wird. Die Suche
+durchsucht Titel und Tags; ✕ oder Esc leert sie, beim Verlassen eines Themas
+wird sie automatisch geleert.
 
 ## Neues Thema
 
-1. `themen/_vorlage.html` kopieren und umbenennen, z. B. `themen/ableitung-bestimmen.html`
-   (nur a–z, 0–9 und `-`, keine Umlaute oder Leerzeichen).
-2. Screenshots in `themen/images/` legen. **Jedes Bild beginnt mit dem Namen des
-   Themas:** `ableitung-bestimmen-1.jpg`, `ableitung-bestimmen-2.jpg`, …
-   Dann stehen die Bilder eines Themas immer beieinander und können sich nie
-   gegenseitig überschreiben. Einbinden: `<img src="images/ableitung-bestimmen-1.jpg" alt="">`
-3. In `index.html` eine Zeile ins Inhaltsverzeichnis eintragen:
+1. `themen/_vorlage.html` kopieren und umbenennen, z. B. `themen/05-ableitung-bestimmen.html`
+   - die **Nummer** bestimmt die Reihenfolge im Inhaltsverzeichnis
+   - der Rest wird die Adresse: `…/#ableitung-bestimmen`
+   - nur a–z, 0–9 und `-`, keine Umlaute, Leerzeichen oder Großbuchstaben
+2. Ganz oben in der Datei Titel und Tags eintragen:
    ```html
-   <li data-tags="ableitung, steigung"><a href="#ableitung-bestimmen">Ableitung bestimmen</a></li>
+   <!--
+       titel: Ableitung bestimmen
+       tags:  ableitung, steigung
+   -->
    ```
-   - `#ableitung-bestimmen` = Dateiname ohne `.html`
-   - `data-tags` = Suchbegriffe, durch Komma getrennt
-   - Linktext = Titel (erscheint auch als Überschrift des Themas)
-4. Falls JPG/PNG dabei sind: `python3 bilder-umwandeln.py` (Windows: `py bilder-umwandeln.py`)
-5. Hochladen: die neue Themen-Datei, die neuen Bilder und die `index.html`.
+3. Screenshots in `themen/images/` legen. **Jedes Bild beginnt mit dem Namen des
+   Themas** (ohne Nummer): `ableitung-bestimmen-1.jpg`, `ableitung-bestimmen-2.jpg`, …
+   Einbinden: `<img src="images/ableitung-bestimmen-1.jpg" alt="">`
+4. **`python3 aktualisieren.py`** starten (Windows: `py aktualisieren.py`).
+   Das trägt das Thema ins Inhaltsverzeichnis ein, wandelt JPG/PNG in WebP um
+   und meldet unter „Bitte prüfen“ fehlende Bilder oder Titel.
+5. Hochladen: `index.html`, die neue Themen-Datei und die neuen Bilder.
 
-Reihenfolge ändern = Zeilen in `index.html` verschieben.
-Ein Thema umbenennen = Datei und `href` gleich ändern (alte Links gehen dann nicht mehr).
-Ein Thema löschen = Datei, Zeile in `index.html` und die Bilder `thema-name-*.webp` löschen.
+**Immer wenn sich Titel, Tags, Dateinamen oder Reihenfolge ändern:**
+`python3 aktualisieren.py` starten und die `index.html` neu hochladen.
+Reine Textänderungen in einem Thema brauchen das nicht.
+
+- Reihenfolge ändern = Dateien umnummerieren. Die Adressen bleiben gleich,
+  weil die Nummer nicht dazugehört – verteilte Links/QR-Codes gehen weiter.
+- Thema löschen = Datei und ihre Bilder löschen, `aktualisieren.py` starten.
+
+Einmalig für die Bild-Umwandlung: `pip install pillow`
 
 ## Schreibweisen in den Themen
 
@@ -61,8 +70,8 @@ im Schritt bekommt es die Überschrift „Lösung:“.
 
 ## Auf dem eigenen Rechner ansehen
 
-Doppelklick auf `index.html` zeigt nur das Inhaltsverzeichnis – Themen darf der Browser
-so aus Sicherheitsgründen nicht nachladen. Stattdessen:
+Doppelklick auf `index.html` zeigt nur das Inhaltsverzeichnis – Themen darf der
+Browser so aus Sicherheitsgründen nicht nachladen. Stattdessen:
 
 - **Terminal:** im Projektordner `python3 -m http.server` starten,
   dann im Browser `http://localhost:8000` öffnen (Beenden mit Strg+C), oder
@@ -70,9 +79,3 @@ so aus Sicherheitsgründen nicht nachladen. Stattdessen:
   `index.html` → „Open with Live Server“.
 
 Auf dem Webserver ist nichts davon nötig.
-
-## Nach Änderungen an style.css oder script.js
-
-In `index.html` bei beiden Zeilen die Nummer erhöhen (`?v=7` → `?v=8`),
-sonst zeigen Handys eventuell noch die alte Fassung.
-Bei Themen ist das nicht nötig, die werden immer frisch geladen.

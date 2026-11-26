@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/Temml-Local.css">
     <script src="https://cdn.jsdelivr.net/npm/temml@0.14.0/dist/temml.min.js"></script>
-    <link rel="stylesheet" href="assets/style.css?v=7">
+    <link rel="stylesheet" href="assets/style.css?v=83f84f31">
 </head>
 <body>
 
@@ -31,17 +31,15 @@
             </div>
 
             <!--
-            THEMEN: eine Zeile pro Thema, Reihenfolge hier = Reihenfolge im Inhaltsverzeichnis.
-
-              href="#name"         die Datei themen/name.html
-              data-tags="…"        Suchbegriffe, durch Komma getrennt
-              Linktext             Titel des Themas (erscheint auch als Überschrift)
+            Das Inhaltsverzeichnis erzeugt aktualisieren.py aus den Dateien in themen/.
+            Titel und Tags stehen oben in der jeweiligen Themen-Datei.
             -->
             <ol id="toc">
-                <li data-tags="nullstellen, solve"><a href="#nullstellen-bestimmen">Nullstellen bestimmen</a></li>
-                <li data-tags="funktion definieren, funktionswert, solve"><a href="#funktion-definieren">Funktion definieren, x-Wert oder y-Wert bestimmen</a></li>
-                <li data-tags="anwendung, sachaufgabe, ungleichung, solve"><a href="#funktion-definieren-kontext">Funktion definieren und solve mit Anwendungskontext</a></li>
-                <li data-tags="lgs"><a href="#lgs-loesen">Lineares Gleichungssystem (LGS) lösen</a></li>
+                <!-- wird von aktualisieren.py erzeugt – hier nichts von Hand ändern -->
+                <li data-tags="nullstellen, solve"><a href="#nullstellen-bestimmen" data-datei="01-nullstellen-bestimmen">Nullstellen bestimmen</a></li>
+                <li data-tags="funktion definieren, funktionswert, solve"><a href="#funktion-definieren" data-datei="02-funktion-definieren">Funktion definieren, x-Wert oder y-Wert bestimmen</a></li>
+                <li data-tags="anwendung, sachaufgabe, ungleichung, solve"><a href="#funktion-definieren-kontext" data-datei="03-funktion-definieren-kontext">Funktion definieren und solve mit Anwendungskontext</a></li>
+                <li data-tags="lgs"><a href="#lgs-loesen" data-datei="04-lgs-loesen">Lineares Gleichungssystem (LGS) lösen</a></li>
             </ol>
 
             <p id="keine-treffer" hidden>Kein passendes Thema gefunden.</p>
@@ -56,6 +54,6 @@
         [Last Updated: <time id="aktualisiert"></time>]
     </footer>
 
-    <script src="assets/script.js?v=7"></script>
+    <script src="assets/script.js?v=83f84f31"></script>
 </body>
 </html>

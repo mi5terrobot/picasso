@@ -6,7 +6,7 @@ const sucheLeeren = document.getElementById('suche-leeren');
 const keineTreffer = document.getElementById('keine-treffer');
 const thema = document.getElementById('thema');
 const seitentitel = document.title;
-const geladen = {};   // schon geladene Themen (Name -> HTML)
+const geladen = {};   // schon geladene Themen (Dateiname -> HTML)
 let aufruf = 0;       // zählt mit, damit nur das zuletzt angeklickte Thema erscheint
 
 
@@ -48,14 +48,14 @@ function formeln(html) {
     .replace(/\\\$/g, '$');
 }
 
-async function holeThema(name) {
-  if (!geladen[name]) {
+async function holeThema(datei) {
+  if (!geladen[datei]) {
     // no-cache: fragt jedes Mal kurz beim Server nach, ob es eine neue Fassung gibt
-    const antwort = await fetch(`themen/${name}.html`, { cache: 'no-cache' });
+    const antwort = await fetch(`themen/${datei}.html`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
-    geladen[name] = await antwort.text();
+    geladen[datei] = await antwort.text();
   }
-  return geladen[name];
+  return geladen[datei];
 }
 
 async function zeigeThema(name, link) {
@@ -67,7 +67,7 @@ async function zeigeThema(name, link) {
 
   let html;
   try {
-    html = await holeThema(name);
+    html = await holeThema(link.dataset.datei || name);
   } catch (fehler) {
     if (nr !== aufruf) return;
     thema.insertAdjacentHTML('beforeend', `<p class="fehler">Das Thema konnte nicht geladen werden.` +
