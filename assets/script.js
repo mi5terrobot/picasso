@@ -52,7 +52,7 @@ async function holeThema(datei) {
   if (!geladen[datei]) {
     // no-cache: fragt jedes Mal kurz beim Server nach, ob es eine neue Fassung gibt
     const antwort = await fetch(`themen/${datei}.html`, { cache: 'no-cache' });
-    if (!antwort.ok) throw new Error(antwort.status);
+    if (!antwort.ok) throw new Error(`themen/${datei}.html nicht gefunden`);
     geladen[datei] = await antwort.text();
   }
   return geladen[datei];
@@ -70,9 +70,11 @@ async function zeigeThema(name, link) {
     html = await holeThema(link.dataset.datei || name);
   } catch (fehler) {
     if (nr !== aufruf) return;
-    thema.insertAdjacentHTML('beforeend', `<p class="fehler">Das Thema konnte nicht geladen werden.` +
-      (location.protocol === 'file:' ? ' Zum Testen auf dem eigenen Rechner bitte über einen ' +
-        'lokalen Server öffnen (siehe ANLEITUNG.md).' : ' Bitte später noch einmal versuchen.') + '</p>');
+    const hinweis = location.protocol === 'file:'
+      ? 'Zum Testen auf dem eigenen Rechner bitte mit „Live Server“ in VS Code öffnen (siehe ANLEITUNG.md).'
+      : `Die Datei <code>themen/${link.dataset.datei}.html</code> wurde nicht gefunden – ` +
+        'stimmt <code>data-datei</code> in der index.html mit dem Dateinamen überein?';
+    thema.insertAdjacentHTML('beforeend', `<p class="fehler">Das Thema konnte nicht geladen werden. ${hinweis}</p>`);
     return;
   }
   if (nr !== aufruf) return;   // inzwischen woanders hin geklickt

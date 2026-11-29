@@ -4,78 +4,88 @@
 
 ```
 index.html                        Startseite: Inhaltsverzeichnis + Suche
-assets/                           style.css, script.js, Schrift, Titelbild, favicon/,
-                                  aktualisieren.py (Inhaltsverzeichnis + Bilder)
+assets/                           style.css, script.js, Schrift, Titelbild, favicon/
 themen/
   _vorlage.html                   Vorlage zum Kopieren (erscheint nicht auf der Seite)
-  01-nullstellen-bestimmen.html   ein Thema = eine Datei
-  02-funktion-definieren.html
+  01-funktion-definieren-funktionswert.html   ein Thema = eine Datei
+  02-nullstellen-bestimmen.html
   …
   images/                         alle Bilder der Themen
-    nullstellen-bestimmen-1.webp
-    …
-originale/                        entsteht beim Umwandeln – NICHT hochladen
 ```
 
 Die Startseite lädt ein Thema erst, wenn es angeklickt wird. Die Suche
-durchsucht Titel und Tags; ✕ oder Esc leert sie, beim Verlassen eines Themas
-wird sie automatisch geleert.
+durchsucht Titel und Tags; ✕ oder Esc leert sie.
 
 ## Neues Thema
 
-1. `themen/_vorlage.html` kopieren und umbenennen, z. B. `themen/05-ableitung-bestimmen.html`
-   - die **Nummer** bestimmt die Reihenfolge im Inhaltsverzeichnis
-   - der Rest wird die Adresse: `…/#ableitung-bestimmen`
-   - nur a–z, 0–9 und `-`, keine Umlaute, Leerzeichen oder Großbuchstaben
-2. Ganz oben in der Datei Titel und Tags eintragen:
+1. `themen/_vorlage.html` kopieren und umbenennen, z. B. `themen/05-integral-bestimmen.html`
+   (nur a–z, 0–9 und `-`, keine Umlaute oder Leerzeichen).
+2. Inhalt schreiben, Bilder in `themen/images/` legen und einbinden:
+   `<img src="images/05-integral-bestimmen-1.webp" alt="">`
+3. In `index.html` eine Zeile ins Inhaltsverzeichnis eintragen:
    ```html
-   <!--
-       titel: Ableitung bestimmen
-       tags:  ableitung, steigung
-   -->
+   <li data-tags="integral, fläche"><a href="#integral-bestimmen" data-datei="05-integral-bestimmen">Integral bestimmen</a></li>
    ```
-3. Screenshots in `themen/images/` legen. **Jedes Bild beginnt mit dem Namen des
-   Themas** (ohne Nummer): `ableitung-bestimmen-1.jpg`, `ableitung-bestimmen-2.jpg`, …
-   Einbinden: `<img src="images/ableitung-bestimmen-1.jpg" alt="">`
-4. **`python3 assets/aktualisieren.py`** starten (Windows: `py assets\aktualisieren.py`).
-   Das trägt das Thema ins Inhaltsverzeichnis ein, wandelt JPG/PNG in WebP um
-   und meldet unter „Bitte prüfen“ fehlende Bilder oder Titel.
-5. Hochladen: `index.html`, die neue Themen-Datei und die neuen Bilder.
+   - `data-tags` – Suchbegriffe, durch Komma getrennt
+   - `href` – Adresse des Themas (`…/#integral-bestimmen`), frei wählbar
+   - `data-datei` – Dateiname in `themen/` **ohne** `.html`
+   - Linktext – Titel im Inhaltsverzeichnis und Überschrift des Themas
+4. Mit Live Server prüfen (siehe unten), dann hochladen.
 
-**Immer wenn sich Titel, Tags, Dateinamen oder Reihenfolge ändern:**
-`python3 assets/aktualisieren.py` starten und die `index.html` neu hochladen.
-Reine Textänderungen in einem Thema brauchen das nicht.
-
-- Reihenfolge ändern = Dateien umnummerieren. Die Adressen bleiben gleich,
-  weil die Nummer nicht dazugehört – verteilte Links/QR-Codes gehen weiter.
-- Thema löschen = Datei und ihre Bilder löschen, `aktualisieren.py` starten.
-
-Einmalig für die Bild-Umwandlung: `pip install pillow`
+- Reihenfolge ändern = Zeilen in `index.html` verschieben.
+- Datei umbenennen = `data-datei` in der `index.html` mit ändern.
+  Lass `href` gleich, dann funktionieren verteilte Links/QR-Codes weiter.
+- Steht beim Antippen „Das Thema konnte nicht geladen werden“, passt
+  `data-datei` nicht zum Dateinamen.
 
 ## Schreibweisen in den Themen
 
-| Eingabe                          | Ergebnis                                  |
-|----------------------------------|-------------------------------------------|
-| `$f(x) = x^2$`                   | Formel im Text                            |
-| `$$f(x) = x^2$$`                 | Formel zentriert in eigener Zeile         |
-| `<span class="lsg">$x=2$</span>` | grüner Lösungs-Kasten                     |
-| `<kbd>solve(</kbd>`              | Eingabe-Taste                             |
-| `<kbd class="cas">b 3 1</kbd>`   | Taste in TI-Nspire-Schrift                |
-| `60&nbsp;cm²`                    | Zahl und Einheit bleiben in einer Zeile   |
-| `0{,}5` (in einer Formel)        | Dezimalkomma ohne Lücke dahinter          |
-| `\$`                             | normales Dollarzeichen                    |
+| Eingabe                                  | Ergebnis                                |
+|------------------------------------------|-----------------------------------------|
+| `$f(x) = x^2$`                           | Formel im Text                          |
+| `$$f(x) = x^2$$`                         | Formel zentriert in eigener Zeile       |
+| `<span class="lsg">$x=2$</span>`         | grüner Lösungs-Kasten                   |
+| `<ol class="loesung-liste">`             | Lösungen a), b), … mit „Lösung:“ davor  |
+| `<p class="loesung">`                    | einzelne Lösung mit „Lösung:“ davor     |
+| `<kbd>solve(</kbd>`                      | Eingabe-Taste                           |
+| `<kbd class="cas">b 3 1</kbd>`           | Taste in TI-Nspire-Schrift              |
+| `60&nbsp;cm²`                            | Zahl und Einheit bleiben in einer Zeile |
+| `0{,}5` (in einer Formel)                | Dezimalkomma ohne Lücke dahinter        |
+| `\$`                                     | normales Dollarzeichen                  |
 
-Jedes `<div class="schritt">` ist eine Wisch-Seite. `<ol>` wird zu a), b), c);
-im Schritt bekommt es die Überschrift „Lösung:“.
+Jedes `<div class="schritt">` ist eine Wisch-Seite.
 
-## Auf dem eigenen Rechner ansehen
+## Auf dem eigenen Rechner prüfen: Live Server
 
 Doppelklick auf `index.html` zeigt nur das Inhaltsverzeichnis – Themen darf der
 Browser so aus Sicherheitsgründen nicht nachladen. Stattdessen:
 
-- **Terminal:** im Projektordner `python3 -m http.server` starten,
-  dann im Browser `http://localhost:8000` öffnen (Beenden mit Strg+C), oder
-- **VS Code:** Erweiterung „Live Server“ installieren, Rechtsklick auf
-  `index.html` → „Open with Live Server“.
+1. Einmalig in VS Code die Erweiterung **„Live Server“** (von Ritwick Dey) installieren.
+2. Den Projektordner in VS Code öffnen (Datei → Ordner öffnen).
+3. Unten rechts auf **„Go Live“** klicken – die Seite öffnet sich im Browser.
 
-Auf dem Webserver ist nichts davon nötig.
+Ab dann lädt der Browser bei jedem Speichern automatisch neu.
+
+## Nach Änderungen an style.css oder script.js
+
+In `index.html` bei beiden Zeilen die Nummer erhöhen (`?v=8` → `?v=9`),
+sonst zeigen Handys eventuell noch die alte Fassung. Bei Themen ist das
+nicht nötig, die werden immer frisch geladen.
+
+## Bilder: JPG/PNG in WebP umwandeln
+
+WebP-Bilder sind deutlich kleiner und laden auf dem Handy schneller.
+Screenshots einfach als JPG/PNG in `themen/images/` legen, im Thema mit `.jpg`
+einbinden und vor dem Hochladen einmal starten:
+
+```
+python3 assets/bilder-umwandeln.py
+```
+
+(oder im Terminal `python3 ` tippen und die Datei ins Fenster ziehen)
+
+Das Skript macht aus jedem JPG/PNG ein WebP (höchstens 900 px breit), ändert
+die Endung in den Themen auf `.webp` und legt die Originale in `originale/`
+ab – diesen Ordner nicht hochladen. JPGs funktionieren aber auch ohne Umwandeln.
+
+Einmalig nötig: `python3 -m pip install pillow`

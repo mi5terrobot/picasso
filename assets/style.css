@@ -6,6 +6,7 @@
     --breite: 450px;
     --abstand: .5rem;
     --radius: .5rem;
+    --absatz: .8em;
 
     --text: #1f2328;
     --text-leise: #6a737d;
@@ -17,6 +18,7 @@
     --blau-hell: #eef3fd;
     --gruen: #2e7d32;
     --gruen-hell: #e7f4e8;
+    --gold: #a09427;
 
     --pille: #c9d1d9;          /* inaktive Punkte */
     --pille-aktiv: var(--blau); /* aktiver Punkt (die Pille) */
@@ -167,9 +169,15 @@ button { font: inherit; color: inherit; }
    Themen-Seiten: Grundgerüst
    ================================================================ */
 
-section { line-height: 2; }
+section { line-height: 1.6; }
 
 section * { margin: 0; }
+
+/* Absätze: Abstand nur ZWISCHEN zwei Elementen, nicht innerhalb */
+:is(.aufgabe, .schritt) > * + * { margin-top: var(--absatz); }
+
+/* zwischen a), b), c) etwas weniger */
+:is(.aufgabe, .schritt) li + li { margin-top: .4em; }
 
 section > * {
     padding: var(--abstand);
@@ -208,7 +216,8 @@ section h2 {
 
 .aufgabe::before {
     content: "Beispiel:";
-    margin-right: .3em;
+    display: block;
+    margin-bottom: var(--absatz);
     color: var(--blau);
     font-weight: bold;
 }
@@ -232,12 +241,26 @@ section h2 {
     position: absolute;
     left: 0;
 }
-.loesung-liste::before,
+/* „Lösung:“ über der Liste – in eigener Zeile */
+.loesung-liste::before {
+    content: "Lösung:";
+    display: block;
+    margin-bottom: .4em;   /* wie zwischen a), b), c) */
+    color: var(--gruen);
+    font-weight: bold;
+}
+
+/* „Lösung:“ vor einem einzelnen Ergebnis – in derselben Zeile */
 .loesung::before {
     content: "Lösung:";
     margin-right: .3em;
     color: var(--gruen);
     font-weight: bold;
+}
+.hinweis::before {
+    content: "Hinweis:";
+    margin-right: .3em;
+    color: var(--gold);
 }
 
 /* Platz für das Bild reservieren, bevor es geladen ist (Screenshots sind 4:3).
@@ -263,6 +286,7 @@ section img {
     border-bottom-width: 2px;
     border-radius: .3rem;
     background: var(--flaeche);
+    font-style: italic;
 }
 
 section .fehler { color: #b3261e; }

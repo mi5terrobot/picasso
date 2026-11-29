@@ -1,21 +1,16 @@
 <!--
-    titel: Titel des Themas
-    tags:  stichwort, noch ein stichwort
--->
+    VORLAGE für ein neues Thema
 
-<!--
-    VORLAGE für ein neues Thema  (Dateien, die mit _ beginnen, erscheinen nicht)
-
-    1. Diese Datei kopieren und umbenennen, z. B. in 05-ableitung-bestimmen.html
-       - die Nummer vorne bestimmt die Reihenfolge im Inhaltsverzeichnis
-       - der Rest wird die Adresse: …/#ableitung-bestimmen
-       - nur a–z, 0–9 und -, keine Umlaute oder Leerzeichen
-    2. Ganz oben titel und tags eintragen (der Titel ist auch die Überschrift).
-    3. Bilder in themen/images/ legen. Jedes Bild beginnt mit dem Namen des
-       Themas: ableitung-bestimmen-1.jpg, ableitung-bestimmen-2.jpg, …
-       Einbinden mit:  <img src="images/ableitung-bestimmen-1.jpg" alt="">
-    4. Diesen zweiten Kommentar löschen.
-    5. python3 assets/aktualisieren.py
+    1. Diese Datei kopieren und umbenennen, z. B. in 05-integral-bestimmen.html
+       (nur a–z, 0–9 und -, keine Umlaute oder Leerzeichen).
+    2. In index.html eine Zeile ins Inhaltsverzeichnis eintragen:
+       <li data-tags="integral, fläche"><a href="#integral-bestimmen" data-datei="05-integral-bestimmen">Integral bestimmen</a></li>
+       Titel und Tags stehen nur dort, nicht hier.
+    3. Bilder in themen/images/ legen, am besten mit dem Dateinamen vorne:
+       05-integral-bestimmen-1.webp, 05-integral-bestimmen-2.webp, …
+       Einbinden mit:  <img src="images/05-integral-bestimmen-1.webp" alt="">
+       (JPG/PNG geht auch; python3 assets/bilder-umwandeln.py macht daraus WebP)
+    4. Diesen Kommentar löschen.
 
     Abkürzungen:
        $f(x) = x^2$     Formel im Text
@@ -26,7 +21,8 @@
        0{,}5            Dezimalkomma in einer Formel (ohne Lücke)
 
     Jedes <div class="schritt"> ist eine Wisch-Seite.
-    <ol> wird zu a), b), c); im Schritt bekommt es die Überschrift „Lösung:“.
+    <ol> wird zu a), b), c).
+    <ol class="loesung-liste"> bzw. <p class="loesung"> bekommen „Lösung:“ davor.
 -->
 
 <div class="aufgabe">
@@ -39,13 +35,15 @@
 
 <div class="schritt">
     <p>Tippe <kbd>solve(</kbd> oder <kbd class="cas">b 3 1</kbd></p>
-    <img src="images/titel-des-themas-1.webp" alt="">
+    <img src="images/05-integral-bestimmen-1.webp" alt="">
 </div>
 
 <div class="schritt">
-    <img src="images/titel-des-themas-2.webp" alt="">
-    <ol>
-        <li>Lösung a: <span class="lsg">$x = 2$</span></li>
-        <li>Lösung b: …</li>
+    <img src="images/05-integral-bestimmen-2.webp" alt="">
+    <ol class="loesung-liste">
+        <li><span class="lsg">$x = 2$</span></li>
+        <li>…</li>
     </ol>
+    <!-- oder bei nur einer Lösung: -->
+    <p class="loesung"><span class="lsg">$x = 2$</span></p>
 </div>
